@@ -1,0 +1,27 @@
+git config --global user.name "Mohak"
+git config --global user.email "YOUR_GITHUB_EMAIL"
+
+cd ~/Desktop
+mkdir github
+cd github
+
+git init
+echo Hello GitHub > example.txt
+git add .
+git commit -m "Initial commit"
+git branch -M main
+
+git remote add origin https://github.com/mohak12/github.git
+git push -u origin main
+
+git checkout -b feature
+echo Learning GitHub Branching >> example.txt
+git add .
+git commit -m "Added feature"
+
+git checkout main
+git merge feature
+git push origin main
+git pull origin main
+
+git log --oneline
