@@ -1,0 +1,16 @@
+pwd
+cd desktop
+mkdir git
+cd git
+git init
+echo hello git>example.txt
+git status
+git add example.txt
+git commit -m "inital commit"
+echo hello git2>>example.txt
+git status
+git diff
+git add example.txt
+git commit -m "updated"
+git log
+git log --oneline
