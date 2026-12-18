@@ -1,0 +1,21 @@
+ASSIGNMET 8: MAVEN
+1. create maven project in cmd:
+mvn archetype:generate
+2. archetype: maven-archetype-quickstart
+   groupid: com.example
+artifactid: demo
+   version: enter
+   package: enter
+   confirm: y
+3. cd demo
+4. code pom.xml
+inside pom.xml, under <dependencies>, type:
+<dependency>
+    <groupId>org.apache.commons</groupId>
+    <artifactId>commons-lang3</artifactId>
+    <version>3.14.0</version>
+</dependency>
+5. mvn compile
+6. mvn test
+7. mvn package(output:target/demo-1.0-SNAPSHOT.jar)
+8. dir target(output:demo-1.0-SNAPSHOT.jar)

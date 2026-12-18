@@ -1,0 +1,16 @@
+ASSIGNMET 6: DOCKER ONLY NGINX
+1.docker --version
+docker run hello-world
+2.create folder and open cmd in it 
+3.create .html file:
+<h1>hello, docker</h1>
+4.create dockerfile(no .txt):
+FROM nginx:latest
+COPY index.html /usr/share/nginx/html/
+5.build docker image:
+docker build -t nginx .
+docker images
+6.run docker container:
+images>ur image>run>(name:apache,port:8080)>
+container>open local host8080
+7.stop container>delete container>delete image

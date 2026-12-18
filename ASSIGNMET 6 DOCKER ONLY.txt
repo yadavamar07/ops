@@ -1,0 +1,16 @@
+ASSIGNMET 6: DOCKER ONLY APACHE
+1.docker --version
+docker run hello-world
+2.create folder and open cmd in it 
+3.create .html file:
+<h1>hello, docker</h1>
+4.create dockerfile(no .txt):
+FROM httpd:2.4
+COPY index.html /usr/local/apache2/htdocs/
+5.build docker image:
+docker build -t apache .
+docker images
+6.run docker container:
+images>ur image>run>(name:apache,port:8080)>
+container>open local host8080
+7.stop container>delete container>delete image
