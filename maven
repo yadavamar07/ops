@@ -1,4 +1,4 @@
-ASSIGNMET 8: MAVEN
+ASSIGNMET 8: MAVEN.
 1. create maven project in cmd:
 mvn archetype:generate
 2. archetype: maven-archetype-quickstart
