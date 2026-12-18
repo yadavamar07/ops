@@ -1,4 +1,4 @@
-ASSIGNMET 6: DOCKER ONLY APACHE
+ASSIGNMET 6: DOCKER ONLY APACHE.
 1.docker --version
 docker run hello-world
 2.create folder and open cmd in it 
