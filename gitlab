@@ -1,0 +1,62 @@
+GITLAB
+
+https://git-scm.com/downloads
+
+git --version
+git config --global user.name "name"
+git config --global user.email "YOUR_EMAIL"
+git config --global --list
+
+5. Open https://gitlab.com and sign in.
+6. Click New project.
+7. Select Create blank project.
+8. Project name: gitlab
+9. Select Public or Private visibility as required.
+10. Leave Initialize repository with a README unchecked.
+11. Click Create project.
+12. Copy the HTTPS clone URL from the project page.
+
+gitbash
+cd ~/Desktop
+mkdir gitlab
+cd gitlab
+
+14. Initialize Git and create a file:
+git init
+echo Hello GitLab > example.txt
+15. Stage and commit:
+git add .
+git commit -m "Initial commit"
+16. Rename the branch to main:
+git branch -M main
+
+git remote add origin https://gitlab.com/your-username/gitlab.git
+18. Push to GitLab:
+git push -u origin main
+
+PART 5 - CREATE A BRANCH AND MAKE CHANGES
+19. Create and switch to feature branch:
+git checkout -b feature
+20. Modify the file:
+echo Learning GitLab Branching >> example.txt
+21. Stage and commit:
+git add .
+git commit -m "Added feature"
+
+PART 6 - MERGE FEATURE INTO MAIN
+22. Switch to main:
+git checkout main
+23. Merge feature branch:
+git merge feature
+24. Push updated main branch:
+git push origin main
+
+PART 7 - PULL CHANGES AND DISPLAY HISTORY
+25. Pull latest changes:
+git pull origin main
+26. Display commit history:
+git log --oneline
+27. Display chronological history (oldest first):
+git log --oneline --reverse
+
+PART 8 - VERIFY ON GITLAB
