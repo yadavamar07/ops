@@ -1,0 +1,148 @@
+JENKINS CI/CD
+=============
+REPOSITORY
+----------
+GitHub repository:
+https://github.com/mohak12/github.git
+Jenkins job name: jenkin
+Branch: main
+Application file: index.html
+Jenkins: http://localhost:8080
+Website (IIS): http://localhost
+IIS deployment folder: C:\inetpub\wwwroot
+Use the existing GitHub repository from the GitHub practical.
+Do NOT create a new GitHub repository.
+
+1. START JENKINS
+----------------
+Open Administrator Command Prompt:
+net start jenkins
+Open:
+http://localhost:8080
+Sign in to Jenkins.
+
+2. PREPARE THE EXISTING GITHUB PROJECT
+--------------------------------------
+Open Git Bash and enter your existing local GitHub practical folder.
+Example:
+cd ~/Desktop/github
+Create the website file:
+echo Hello from Jenkins CI CD > index.html
+Add and commit it:
+git add .
+git commit -m "Add website for Jenkins CI CD"
+Make sure the remote points to the existing repository:
+git remote set-url origin https://github.com/mohak12/github.git
+Push:
+git push origin main
+If Git says there is nothing to commit, continue.
+If push is rejected because GitHub has newer commits, run:
+git pull origin main --allow-unrelated-histories
+Resolve any reported conflicts, commit if Git asks you to, then run:
+git push origin main
+
+3. CREATE A JENKINS JOB
+-----------------------
+1. Open http://localhost:8080.
+2. Click New Item.
+3. Enter: jenkin
+4. Select Freestyle project.
+5. Click OK.
+
+4. CONFIGURE SOURCE CODE MANAGEMENT
+-----------------------------------
+1. Open the job's Configure page.
+2. Find Source Code Management and select Git.
+3. Repository URL:
+https://github.com/mohak12/github.git
+4. Branch Specifier:
+*/main
+5. Leave Credentials blank if the repository is public.
+6. Save after completing the remaining settings.
+
+5. CONFIGURE BUILD TRIGGER
+--------------------------
+Under Build Triggers, select:
+GitHub hook trigger for GITScm polling
+
+6. CONFIGURE DEPLOYMENT COMMAND
+-------------------------------
+Under Build Steps:
+1. Click Add build step.
+2. Select Execute Windows batch command.
+3. Enter:
+if not exist C:\inetpub\wwwroot mkdir C:\inetpub\wwwroot
+copy /Y index.html C:\inetpub\wwwroot\index.html
+4. Save the job.
+
+7. INSTALL AND START IIS
+------------------------
+If IIS is not installed:
+1. Press Win + R.
+2. Type optionalfeatures and press Enter.
+3. Enable Internet Information Services.
+4. Under World Wide Web Services, enable Static Content.
+5. Click OK and wait for installation.
+Open Administrator Command Prompt:
+net start W3SVC
+Open:
+http://localhost
+You should see the IIS page or the currently deployed website.
+
+8. START NGROK
+--------------
+Keep Jenkins running on port 8080.
+Open a separate Command Prompt:
+ngrok http 8080
+Keep this window open.
+Copy the current HTTPS Forwarding URL shown by ngrok.
+Example format:
+https://YOUR-CURRENT-NGROK-ADDRESS.ngrok-free.app
+The URL can change when ngrok restarts.
+
+9. CONFIGURE GITHUB WEBHOOK
+---------------------------
+1. Open GitHub repository: mohak12/github.
+2. Go to Settings > Webhooks.
+3. Click Add webhook.
+4. Payload URL:
+https://YOUR-CURRENT-NGROK-ADDRESS.ngrok-free.app/github-webhook/
+Replace the example domain with the current HTTPS Forwarding URL from ngrok.
+5. Content type: application/json
+6. Select Just the push event.
+7. Ensure Active is checked.
+8. Click Add webhook.
+To test:
+1. Open the webhook.
+2. Open Recent Deliveries.
+3. Check the latest delivery for a successful response / green checkmark.
+Do not test /github-webhook/ by opening it directly in a browser.
+A browser sends GET; GitHub sends a POST webhook request.
+
+10. TEST THE CI/CD PIPELINE
+---------------------------
+Keep Jenkins and ngrok running.
+In Git Bash, inside the existing github folder, run:
+echo Updated by Jenkins CI CD >> index.html
+git add .
+git commit -m "Update website"
+git push origin main
+
+11. VERIFY JENKINS BUILD
+------------------------
+1. Open Jenkins.
+2. Open Build History.
+3. A new build should start after the GitHub push.
+4. Open the latest build.
+5. Click Console Output.
+6. Confirm the final line says:
+Finished: SUCCESS
+7. Confirm the deployment command copied index.html to:
+C:\inetpub\wwwroot\index.html
+
+12. VERIFY THE WEBSITE
+----------------------
+Open:
+http://localhost
+The page should display the updated text, for example:
+Hello from Jenkins CI CD Updated by Jenkins CI CD
