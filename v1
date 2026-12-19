@@ -1,0 +1,413 @@
+PART 1: GIT – BASIC
+
+1. What is Git?
+Git is a free, open-source distributed version control system used to track changes in files and source code.
+
+2. Why do we use Git?
+To track code changes, maintain versions, collaborate with others, and restore earlier versions.
+
+3. What is version control?
+Version control is a system that records changes to files over time so that previous versions can be recovered.
+
+4. What is a repository?
+A repository (repo) is a storage location that contains project files and their version history.
+
+5. What is a local repository?
+A repository stored on our own computer.
+
+6. What is a remote repository?
+A repository hosted on a server or platform such as GitHub, GitLab, or Bitbucket.
+
+7. What is a distributed version control system?
+A system in which every developer can have a complete copy of the repository and its history.
+
+8. What is the difference between Git and GitHub?
+Git is a version control tool. GitHub is an online platform that hosts Git repositories and supports collaboration.
+
+9. What is a commit?
+A commit is a saved snapshot of changes in the repository.
+
+10. What is a branch?
+A branch is an independent line of development used to work on changes without directly affecting another branch.
+
+11. What is the main branch?
+The main branch is the primary branch of a repository. It is commonly named main.
+
+12. What is a merge?
+Merge combines changes from one branch into another branch.
+
+13. What is a merge conflict?
+A merge conflict occurs when Git cannot automatically combine changes, usually because the same part of a file was changed differently.
+
+14. What is the staging area?
+The staging area holds selected changes that are ready to be included in the next commit.
+
+15. What does git status do?
+It displays the current state of the working directory and staging area.
+
+16. What does git add do?
+It stages file changes for the next commit.
+
+17. What does git commit do?
+It saves the staged changes in the local repository.
+
+18. What does git push do?
+It uploads local commits to a remote repository.
+
+19. What does git pull do?
+It downloads changes from a remote repository and integrates them into the current branch.
+
+20. What does git fetch do?
+It downloads updates from a remote repository but does not merge them into the current branch.
+
+21. Difference between git fetch and git pull?
+Fetch downloads remote updates only. Pull downloads and integrates those updates.
+
+22. What does git clone do?
+It creates a local copy of an existing remote repository.
+
+23. What does git init do?
+It initializes a new Git repository in the current folder.
+
+24. What does git log do?
+It displays the commit history.
+
+25. What does git diff do?
+It shows differences between file versions or changes.
+
+26. What does git branch do?
+It lists branches. With additional options, it can create or delete branches.
+
+27. What does git checkout do?
+It switches branches or restores files. The newer command for switching branches is git switch.
+
+28. What is HEAD in Git?
+HEAD is a reference to the currently checked-out commit, usually the tip of the current branch.
+
+29. What is .git folder?
+It is the hidden directory that stores Git repository data, configuration, and history.
+
+30. What is .gitignore?
+It is a file that specifies intentionally untracked files and folders Git should ignore.
+
+31. What is a remote named origin?
+Origin is the conventional default name for the remote repository from which a project was cloned.
+
+32. What is a Git tag?
+A tag is a named reference used to mark a specific commit, often for a release.
+
+33. What is the difference between fork and clone?
+A fork creates a copy of a repository under another account on a hosting platform. A clone copies a repository to a local computer.
+
+34. What is the difference between merge and rebase?
+Merge combines branch histories, usually creating a merge commit. Rebase moves commits onto a new base and rewrites their commit history.
+
+35. What is a pull request?
+A pull request is a proposal to merge changes from one branch or repository into another, commonly used on GitHub and Bitbucket.
+
+36. What is a Git workflow?
+A Git workflow is the process of creating or editing files, staging changes, committing them, and sharing them with a remote repository.
+
+PART 2: IMPORTANT GIT COMMANDS
+
+1. Configure username:
+git config --global user.name "Your Name"
+
+2. Configure email:
+git config --global user.email "you@example.com"
+
+3. Check configuration:
+git config --list
+
+4. Initialize repository:
+git init
+
+5. Check status:
+git status
+
+6. Add one file:
+git add filename
+
+7. Add all changes:
+git add .
+
+8. Commit changes:
+git commit -m "Initial commit"
+
+9. View commit history:
+git log
+
+10. Create a branch:
+git branch feature
+
+11. List branches:
+git branch
+
+12. Switch branch:
+git switch feature
+
+13. Create and switch to a branch:
+git switch -c feature
+
+14. Add remote repository:
+git remote add origin REPOSITORY_URL
+
+15. View remote repositories:
+git remote -v
+
+16. Push main branch:
+git push -u origin main
+
+17. Download and integrate remote changes:
+git pull origin main
+
+18. Download remote updates only:
+git fetch origin
+
+19. Clone a repository:
+git clone REPOSITORY_URL
+
+20. Merge feature into main:
+git switch main
+git merge feature
+
+PART 3: GITHUB
+
+1. What is GitHub?
+GitHub is a cloud-based platform for hosting Git repositories and collaborating on software projects.
+
+2. Is GitHub the same as Git?
+No. Git is the version control system; GitHub is a platform that hosts Git repositories.
+
+3. What is a GitHub repository?
+It is an online project space that stores files and their Git history.
+
+4. What is a public repository?
+A repository whose contents can be viewed by anyone.
+
+5. What is a private repository?
+A repository whose contents are restricted to authorized users.
+
+6. What is a fork on GitHub?
+A fork is a personal copy of another user's repository under your GitHub account.
+
+7. What is a pull request (PR)?
+A pull request proposes changes and asks maintainers to review and merge them.
+
+8. What is a GitHub issue?
+An issue is used to report bugs, suggest features, or track tasks.
+
+9. What is a GitHub branch?
+A separate line of development within a repository.
+
+10. What is a README file?
+A file, usually README.md, that explains the project, its purpose, setup, and usage.
+
+11. What is GitHub Actions?
+A GitHub automation platform used to run workflows such as testing, building, and deployment.
+
+12. What is a webhook?
+A webhook sends an HTTP request to another application when a selected event occurs.
+
+13. Why are webhooks used with Jenkins?
+They notify Jenkins when a repository event, such as a push, occurs, so Jenkins can trigger a build.
+
+14. What is a collaborator?
+A user who has been granted access to work on a repository.
+
+15. What is the difference between public and private repositories?
+Public repositories are visible to everyone; private repositories are visible only to permitted users.
+
+PART 4: GITLAB
+
+1. What is GitLab?
+GitLab is a DevOps platform that provides Git repository hosting, code collaboration, CI/CD, and project management features.
+
+2. Is GitLab based on Git?
+Yes. GitLab uses Git for version control.
+
+3. What is a GitLab project?
+A project is a workspace containing a repository and related tools such as issues, merge requests, and CI/CD settings.
+
+4. What is a GitLab merge request?
+It is a request to review and merge changes from one branch into another.
+
+5. What is the difference between a GitHub pull request and a GitLab merge request?
+They serve a similar purpose. GitHub calls it a pull request; GitLab calls it a merge request.
+
+6. What is GitLab CI/CD?
+It is GitLab's built-in system for automating continuous integration and continuous delivery/deployment.
+
+7. What is a .gitlab-ci.yml file?
+It is the configuration file used to define GitLab CI/CD pipelines, jobs, and stages.
+
+8. What is a pipeline?
+A pipeline is a collection of automated jobs that run to build, test, or deploy a project.
+
+9. What is a runner?
+A GitLab Runner is an application that executes CI/CD jobs.
+
+10. What is a stage in GitLab CI/CD?
+A stage groups jobs in a pipeline, for example build, test, or deploy.
+
+11. What is a GitLab issue?
+An issue is used to track bugs, tasks, and feature requests.
+
+12. What is a GitLab group?
+A group organizes multiple projects and manages access for users.
+
+13. What is a GitLab branch?
+A separate line of development in a project's Git repository.
+
+14. What is the purpose of access permissions in GitLab?
+They control what users can view or do in a project or group.
+
+15. Name common GitLab roles.
+Guest, Planner (where available), Reporter, Developer, Maintainer, and Owner (at group level). Available roles can depend on GitLab edition and context.
+
+PART 5: BITBUCKET
+
+1. What is Bitbucket?
+Bitbucket is a platform by Atlassian for hosting Git repositories and collaborating on source code.
+
+2. Which version control system does Bitbucket support for normal repositories?
+Git.
+
+3. What is a Bitbucket repository?
+An online location that stores project files and Git version history.
+
+4. What is a pull request in Bitbucket?
+A request to review and merge changes from one branch into another.
+
+5. What is a workspace in Bitbucket?
+A workspace is a container for repositories and the people who collaborate on them.
+
+6. What is a project in Bitbucket?
+A project groups related repositories within a workspace.
+
+7. What are branch permissions?
+Rules that restrict who can write to or merge changes into selected branches.
+
+8. What are repository access permissions?
+They control which users or groups can access a repository and what actions they can perform.
+
+9. What is the difference between repository access and branch permissions?
+Repository access controls general permissions for the repository. Branch permissions apply restrictions to particular branches.
+
+10. What is the purpose of a pull request?
+It allows code review and discussion before changes are merged.
+
+11. What is a reviewer?
+A person asked to inspect a pull request and provide feedback or approval.
+
+12. What is a merge conflict?
+A situation where changes cannot be automatically combined and need manual resolution.
+
+13. What is the difference between Read and Write access?
+Read access allows viewing and cloning. Write access also allows pushing changes, subject to repository and branch rules.
+
+14. What is a default branch?
+The branch selected as the main branch of a repository, commonly main.
+
+15. What is the purpose of inviting users to a repository?
+To grant selected people access so they can collaborate.
+
+PART 6: IMPORTANT DIFFERENCES
+
+1. Git vs GitHub
+Git: Version control software.
+GitHub: Online platform for hosting Git repositories.
+
+2. GitHub vs GitLab vs Bitbucket
+GitHub: Git hosting and collaboration platform; includes GitHub Actions.
+GitLab: DevOps platform with integrated Git hosting and CI/CD.
+Bitbucket: Atlassian Git hosting platform with pull requests and integrations such as Jira.
+
+3. Clone vs Pull
+Clone: Creates a local copy of a repository.
+Pull: Downloads and integrates new changes into an existing local repository.
+
+4. Push vs Pull
+Push: Sends local commits to a remote repository.
+Pull: Gets remote changes and integrates them locally.
+
+5. Commit vs Push
+Commit: Saves changes in the local repository.
+Push: Sends committed changes to the remote repository.
+
+6. Pull Request vs Merge Request
+Pull Request: Name used by GitHub and Bitbucket.
+Merge Request: Name used by GitLab.
+Both are used to review and merge code changes.
+
+7. Public vs Private Repository
+Public: Visible to everyone.
+Private: Accessible only to authorized users.
+
+8. Repository Access vs Branch Permission (Bitbucket)
+Repository access: Controls access to the whole repository.
+Branch permission: Restricts actions on selected branches.
+
+PART 7: COMMON PRACTICAL
+
+1. Which command creates a Git repository?
+git init
+
+2. Which command checks file status?
+git status
+
+3. Which command stages all changes?
+git add .
+
+4. Which command saves changes?
+git commit -m "message"
+
+5. Which command uploads commits?
+git push
+
+6. Which command downloads and integrates remote changes?
+git pull
+
+7. Which command copies a remote repository?
+git clone
+
+8. Which command creates a branch?
+git branch branch_name
+
+9. Which command switches to a branch?
+git switch branch_name
+
+10. Which command displays commit history?
+git log
+
+11. Which command connects a local repository to a remote?
+git remote add origin URL
+
+12. Which command displays remote URLs?
+git remote -v
+
+13. What is the usual name of the primary branch?
+main
+
+14. What is the usual name of the default remote?
+origin
+
+15. What is the purpose of a feature branch?
+To develop a feature separately without directly changing the main branch.
+
+16. What happens after git add?
+The selected changes enter the staging area.
+
+17. What happens after git commit?
+A new commit is created in the local repository.
+
+18. Does git commit upload code to GitHub?
+No. Use git push to upload commits.
+
+19. Can Git work without GitHub?
+Yes. Git can be used locally without an online hosting platform.
+
+20. Can multiple people work on the same repository?
+Yes. They can collaborate using branches, commits, pushes, pulls, and pull/merge requests.
+
+END OF VIVA QUESTIONS
